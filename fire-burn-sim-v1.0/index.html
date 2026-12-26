@@ -53,6 +53,11 @@
   }
   .top-hud > * + * { margin-left: 12px; }
 
+  .top-hud-brand-group {
+    display: flex; align-items: center; flex-shrink: 0;
+  }
+  .top-hud-brand-group > * + * { margin-left: 8px; }
+
   .brand-badge {
     pointer-events: auto; display: flex; align-items: center; padding: 7px 13px;
     background: var(--panel-bg);
@@ -66,6 +71,58 @@
     transform: translateY(-1px);
   }
   .brand-badge:active { transform: translateY(0); }
+
+  .version-nav-link {
+    pointer-events: auto; touch-action: manipulation; text-decoration: none;
+    display: inline-flex; align-items: center; padding: 7px 12px;
+    background: rgba(44, 30, 20, 0.88);
+    background: linear-gradient(135deg, rgba(255, 138, 61, 0.24) 0%, rgba(38, 26, 18, 0.88) 100%);
+    border: 1px solid rgba(255, 138, 61, 0.55); border-radius: var(--radius-btn);
+    color: #FFF3E6; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    white-space: nowrap; flex-shrink: 0; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255, 138, 61, 0.14);
+    transition: all 180ms var(--ease-out);
+  }
+  .version-nav-link > * + * { margin-left: 5px; }
+  .version-nav-link:hover {
+    border-color: rgba(255, 168, 102, 0.88);
+    background: linear-gradient(135deg, rgba(255, 138, 61, 0.36) 0%, rgba(48, 32, 22, 0.94) 100%);
+    box-shadow: 0 6px 20px rgba(255, 138, 61, 0.24);
+    transform: translateY(-1px);
+  }
+  .version-nav-link:active { transform: translateY(0); }
+  .nav-pill-tag {
+    font-family: var(--font-mono); font-size: 9.5px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(255, 138, 61, 0.28); border: 1px solid rgba(255, 168, 102, 0.55); color: #FFE9D6;
+  }
+
+  /* 控制面板 / 弹窗内的新版本导航卡片 */
+  .v2-nav-banner {
+    display: flex; flex-direction: column; text-decoration: none; touch-action: manipulation;
+    padding: 10px 12px;
+    background: rgba(34, 24, 18, 0.84);
+    background: linear-gradient(135deg, rgba(255, 138, 61, 0.16) 0%, rgba(25, 21, 18, 0.84) 100%);
+    border: 1px solid rgba(255, 138, 61, 0.44); border-radius: 9px;
+    color: var(--text-primary); transition: all 180ms var(--ease-out);
+  }
+  .v2-nav-banner > * + * { margin-top: 5px; }
+  .v2-nav-banner:hover {
+    border-color: rgba(255, 165, 92, 0.82);
+    background: linear-gradient(135deg, rgba(255, 138, 61, 0.24) 0%, rgba(34, 27, 22, 0.92) 100%);
+    transform: translateY(-1px);
+  }
+  .v2-nav-banner-head { display: flex; justify-content: space-between; align-items: center; }
+  .v2-nav-banner-head > * + * { margin-left: 8px; }
+  .v2-nav-banner-title {
+    font-size: 11.5px; font-weight: 600; color: #FFF3E6;
+    display: inline-flex; align-items: center;
+  }
+  .v2-nav-banner-title > * + * { margin-left: 6px; }
+  .v2-nav-banner-cta {
+    font-size: 10.5px; font-weight: 600; color: var(--accent-flame);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .v2-nav-banner-desc { font-size: 10px; line-height: 1.45; color: var(--text-secondary); }
 
   .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-flame); box-shadow: 0 0 10px var(--accent-flame); flex-shrink: 0; }
   .brand-title { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; color: var(--text-primary); white-space: nowrap; }
@@ -289,18 +346,29 @@
   }
   .copy-tag-btn:hover { background: rgba(255, 138, 61, 0.38); color: #FFF; }
 
+  /* ==================== 中等桌面视口顶栏避让 ==================== */
+  @media (min-width: 861px) and (max-width: 1580px) {
+    .top-hud { flex-direction: column; align-items: flex-start; }
+    .top-hud > * + * { margin-left: 0; margin-top: 8px; }
+  }
+
   /* ==================== 手机端专项无遮挡 UI 布局优化 ==================== */
   @media (max-width: 860px) {
     .top-hud {
       top: 8px; left: 8px; right: 8px;
       justify-content: space-between; flex-wrap: nowrap;
     }
-    .top-hud > * + * { margin-left: 6px; }
-    .brand-badge { padding: 5px 9px; }
-    .brand-badge > * + * { margin-left: 6px; }
-    .brand-title { font-size: 10px; letter-spacing: 0.04em; }
+    .top-hud > * + * { margin-left: 4px; }
+    .top-hud-brand-group > * + * { margin-left: 4px; }
+    .brand-badge { padding: 5px 7px; }
+    .brand-badge > * + * { margin-left: 4px; }
+    .brand-title { font-size: 10px; letter-spacing: 0.03em; }
+    .version-nav-link { padding: 5px 7px; font-size: 9.5px; }
+    .version-nav-link > * + * { margin-left: 3px; }
+    .nav-pill-tag { padding: 0 4px; font-size: 9px; }
+    .nav-label-desktop { display: none; }
     .phase-readout {
-      padding: 5px 9px; font-size: 10px; flex: 1; min-width: 0;
+      padding: 5px 7px; font-size: 9.5px; flex: 1; min-width: 0;
       align-items: flex-end; text-align: right;
     }
     .phase-readout span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -365,6 +433,7 @@
   /* 现代内核增强：毛玻璃模糊（基线层为半透明背景，无模糊也可读，Chrome 61 安全降级） */
   @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
     .brand-badge { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .version-nav-link { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
     .phase-readout { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
     .dimension-hud { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
     .inst-btn { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
@@ -408,6 +477,14 @@
           </span>
         </div>
       </div>
+
+      <a class="v2-nav-banner js-v2-nav-link" id="nav-v2-about" href="https://camino42.github.io/fire-simulation/fire-burn-sim/">
+        <div class="v2-nav-banner-head">
+          <span class="v2-nav-banner-title">🚀 体验新版本：Fire·火焰燃烧模拟 <span class="version-pill">v2.0</span></span>
+          <span class="v2-nav-banner-cta">立即前往 →</span>
+        </div>
+        <div class="v2-nav-banner-desc">全局状态与多图层独立预设版 —— 新增异型 PNG 轮廓燃烧、多图层四态叠加、火焰/背景自定义配色与预设导入导出。</div>
+      </a>
 
       <div class="guide-item">
         <strong>一、核心功能说明</strong>
@@ -466,11 +543,16 @@
 
 <!-- 顶部状态与尺寸栏 -->
 <header class="top-hud" id="top-hud">
-  <div class="brand-badge" id="btn-open-about" title="点击查看版本信息、ID标识与创作者说明">
-    <span class="status-dot"></span>
-    <span class="brand-title">Fire·火焰燃烧模拟</span>
-    <span class="version-pill">1.0</span>
-    <span class="info-hint-icon">ⓘ</span>
+  <div class="top-hud-brand-group">
+    <div class="brand-badge" id="btn-open-about" title="点击查看版本信息、ID标识与创作者说明">
+      <span class="status-dot"></span>
+      <span class="brand-title">Fire·火焰燃烧模拟</span>
+      <span class="version-pill">1.0</span>
+      <span class="info-hint-icon">ⓘ</span>
+    </div>
+    <a class="version-nav-link js-v2-nav-link" id="nav-v2-top" href="https://camino42.github.io/fire-simulation/fire-burn-sim/" title="前往 Fire·火焰燃烧模拟 v2.0 (全局状态与多图层独立预设版)">
+      <span class="nav-label-desktop">✨ 体验 </span><span class="nav-pill-tag">v2.0</span><span>新版 ↗</span>
+    </a>
   </div>
   <div class="phase-readout">
     <span>状态: <strong id="hud-stage">就绪 · 点击纸边引燃</strong></span>
@@ -517,6 +599,15 @@
   </div>
 
   <div class="panel-body" id="panel-body">
+    <!-- 新版本 v2.0 导航卡片 -->
+    <a class="v2-nav-banner js-v2-nav-link" id="nav-v2-panel" href="https://camino42.github.io/fire-simulation/fire-burn-sim/" title="前往 Fire·火焰燃烧模拟 v2.0 (全局状态与多图层独立预设版)">
+      <div class="v2-nav-banner-head">
+        <span class="v2-nav-banner-title">✨ Fire·火焰燃烧模拟 <span class="version-pill">v2.0</span></span>
+        <span class="v2-nav-banner-cta">前往新版 →</span>
+      </div>
+      <div class="v2-nav-banner-desc">全局状态与多图层独立预设版 · 异型轮廓 / 多图层 / 自定义配色</div>
+    </a>
+
     <!-- 配置存档与使用说明 -->
     <div class="section-block">
       <div class="section-label">

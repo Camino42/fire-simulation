@@ -1851,3 +1851,28 @@ glCanvas.addEventListener('webglcontextlost', (e) => {
   state.webglValid = false;
   showToast('图形加速已中断，已切换到降级渲染');
 });
+
+// 新版本 v2.0 导航链接本地预览适配与小工具容器降级提示
+(function initVersionNavLinks() {
+  const navLinks = document.querySelectorAll('.js-v2-nav-link');
+  if (!navLinks || navLinks.length === 0) return;
+
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocalHost && window.location.pathname.indexOf('/fire-burn-sim-v1.0') !== -1) {
+    const localTarget = window.location.pathname.indexOf('/fire-burn-sim-v1.0/') !== -1
+      ? '../fire-burn-sim/'
+      : './fire-burn-sim/';
+    navLinks.forEach(link => {
+      link.setAttribute('href', localTarget);
+    });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (getMiniTool()) {
+        e.preventDefault();
+        showToast('小工具容器暂不支持外链跳转，请在浏览器访问 v2.0 新版');
+      }
+    });
+  });
+})();
